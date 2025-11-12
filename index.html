@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>김민수 | 사용자 가치를 설계하는 개발자</title>
+    <meta
+      name="description"
+      content="김민수 개발자의 자기소개 페이지. 사용자 경험 중심의 소프트웨어 개발과 협업, 문제 해결에 대한 이야기를 확인해 보세요."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&family=Prata&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.__unocss = {
+        theme: {
+          colors: {
+            brand: {
+              50: "#eff6ff",
+              100: "#dbeafe",
+              200: "#bfdbfe",
+              300: "#93c5fd",
+              400: "#60a5fa",
+              500: "#3b82f6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+              800: "#1e40af",
+              900: "#1e3a8a"
+            },
+            night: "#0b1120",
+            dusk: "#111827",
+            smoke: "#6b7280"
+          }
+        },
+        shortcuts: {
+          "headline-font": "font-['Prata'] tracking-wide",
+          "body-font": "font-['Work_Sans']"
+        }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime/mini.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime/preset-wind.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime/preset-icons.global.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/2.0.0/iconify-icon.min.js"></script>
+    <style>
+      :root {
+        color-scheme: dark light;
+      }
+      body {
+        transition: background 0.6s ease, color 0.6s ease;
+      }
+      .bg-grid {
+        background-image: radial-gradient(
+          rgba(148, 163, 184, 0.12) 1px,
+          transparent 0
+        );
+        background-size: 24px 24px;
+      }
+      .glass {
+        backdrop-filter: blur(18px);
+      }
+      .section-active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .section-inactive {
+        opacity: 0;
+        transform: translateY(40px);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body
+    class="body-font text-white bg-night bg-grid min-h-screen flex flex-col"
+  >
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-900/70 via-night to-night"
+    ></div>
+    <div
+      class="absolute inset-0 -z-10 pointer-events-none"
+      id="stars"
+      aria-hidden="true"
+    ></div>
+
+    <header
+      class="sticky top-0 z-20 flex items-center justify-between px-8 md:px-14 py-6"
+    >
+      <div class="flex items-center gap-3">
+        <span
+          class="headline-font text-3xl md:text-4xl text-white drop-shadow-md"
+          >김민수</span
+        >
+        <div
+          class="hidden sm:flex items-center text-sm uppercase tracking-widest text-brand-200"
+        >
+          UX-Driven Developer
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <button
+          id="themeToggle"
+          class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition-all glass border border-white/10"
+        >
+          <iconify-icon
+            icon="solar:sun-2-line-duotone"
+            class="text-xl"
+          ></iconify-icon>
+          <span>라이트 모드</span>
+        </button>
+        <a
+          href="자기소개서실습용.txt"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 hover:border-brand-400 hover:text-brand-200 transition-colors"
+        >
+          <iconify-icon icon="solar:document-bold-duotone"></iconify-icon>
+          원문 보기
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col md:flex-row">
+      <nav
+        class="md:w-64 lg:w-80 px-8 md:px-10 py-10 space-y-8 border-r border-white/10 glass bg-white/5"
+      >
+        <div>
+          <p class="uppercase text-xs tracking-[0.4em] text-brand-200 font-semibold">
+            Status Deck
+          </p>
+          <ul class="mt-4 space-y-1 text-sm text-slate-200">
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="solar:loading-line-duotone"></iconify-icon>
+              시스템 점검 중
+            </li>
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="solar:rocket-2-line-duotone"></iconify-icon>
+              프로젝트 추진력 96%
+            </li>
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="solar:users-group-two-rounded-bold-duotone"></iconify-icon>
+              협업 만족도 4.8/5.0
+            </li>
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="solar:target-bold-duotone"></iconify-icon>
+              사용자 가치 초점
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="uppercase text-xs tracking-[0.4em] text-brand-200 font-semibold">
+            Quick Nav
+          </p>
+          <ol
+            class="mt-4 space-y-3 text-sm text-slate-200"
+            id="navList"
+          ></ol>
+        </div>
+      </nav>
+
+      <section
+        class="flex-1 relative overflow-hidden py-10 md:py-12 px-8 md:px-16"
+      >
+        <div
+          id="slides"
+          class="relative h-full flex flex-col gap-12 transition-all duration-500"
+        >
+          <article
+            class="section card glass bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700 section-active relative overflow-hidden"
+            data-title="About"
+          >
+            <div class="absolute top-8 right-8 hidden sm:block">
+              <img
+                src="profile.jpg"
+                alt="김민수 프로필 사진"
+                class="w-24 md:w-28 rounded-full border border-white/30 shadow-lg object-cover"
+              />
+            </div>
+            <h1 class="headline-font text-4xl md:text-5xl mb-6 text-brand-100">
+              사용자에게 가치를 설계하는 개발자
+            </h1>
+            <p class="text-lg leading-relaxed text-slate-100">
+              안녕하세요. 소프트웨어 개발자로서 사용자에게 가치 있는 서비스를 제공하고 싶은 김민수입니다.
+              빠르게 변화하는 IT 업계 속에서도 사람 중심의 기술을 지향하며,
+              사용자 경험과 비즈니스 목표를 동시에 만족시키는 해결책을 고민합니다.
+            </p>
+            <div class="sm:hidden mt-6 flex justify-center">
+              <img
+                src="profile.jpg"
+                alt="김민수 프로필 사진"
+                class="w-24 rounded-full border border-white/30 shadow-lg object-cover"
+              />
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 mt-8 text-sm leading-relaxed text-slate-200">
+              <div class="space-y-3">
+                <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                  Core Belief
+                </p>
+                <blockquote class="text-lg italic text-brand-100">
+                  “기술은 사람을 위해 존재한다.”
+                </blockquote>
+                <p>
+                  기술이 제공하는 편의와 효율이 실제 사용자에게 가닿을 때 비로소 의미를 갖습니다.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                  현재 관심사
+                </p>
+                <ul class="space-y-2">
+                  <li>• 클라우드 아키텍처와 마이크로서비스</li>
+                  <li>• 사용자 행동 데이터 기반 UX 최적화</li>
+                  <li>• 협업을 촉진하는 개발 문화 구축</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="section card glass bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700 section-inactive"
+            data-title="Journey"
+          >
+            <h2 class="headline-font text-3xl md:text-4xl text-brand-100 mb-8">
+              경력 여정
+            </h2>
+            <div class="grid gap-6 md:grid-cols-2 text-sm text-slate-200">
+              <div class="space-y-4">
+                <div>
+                  <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <iconify-icon icon="solar:shield-user-bold-duotone"></iconify-icon>
+                    Sounds Good Agency
+                  </h3>
+                  <p class="text-xs uppercase tracking-[0.3em] text-brand-200">
+                    Director of UX · 2023 ~ 현재
+                  </p>
+                  <ul class="mt-3 space-y-2 leading-relaxed">
+                    <li>· 사용자 중심 디자인과 비즈니스 목표의 정렬을 이끌어 15%의 이탈률 감소를 달성</li>
+                    <li>· A/B 테스트와 데이터 분석으로 전환율 향상</li>
+                    <li>· 팀 멘토링과 협업 문화 구축</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <iconify-icon icon="solar:code-bold-duotone"></iconify-icon>
+                    Lead Developer · Shopify Expert
+                  </h3>
+                  <p class="text-xs uppercase tracking-[0.3em] text-brand-200">
+                    Sounds Good Agency · 2022 ~ 2023
+                  </p>
+                  <ul class="mt-3 space-y-2 leading-relaxed">
+                    <li>· Shopify 맞춤 프런트엔드 프레임워크 설계</li>
+                    <li>· Hotjar/GA 기반 UX 개선, 전환율 10% 증가</li>
+                    <li>· 주니어 개발자 코드 리뷰 및 멘토링</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <iconify-icon icon="solar:monitor-smartphone-bold-duotone"></iconify-icon>
+                    StudioNow · Senior Front-end
+                  </h3>
+                  <p class="text-xs uppercase tracking-[0.3em] text-brand-200">
+                    2020 ~ 2022
+                  </p>
+                  <ul class="mt-3 space-y-2 leading-relaxed">
+                    <li>· Creative Search 기능 설계 및 구현</li>
+                    <li>· AngularJS → Angular 10 마이그레이션 주도</li>
+                    <li>· Figma로 일관된 디자인 시스템 확립</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                    <iconify-icon icon="solar:user-id-bold-duotone"></iconify-icon>
+                    Radix Technologies
+                  </h3>
+                  <p class="text-xs uppercase tracking-[0.3em] text-brand-200">
+                    2013 ~ 2019
+                  </p>
+                  <ul class="mt-3 space-y-2 leading-relaxed">
+                    <li>· 대규모 디바이스 관리 시스템 프런트엔드 개발</li>
+                    <li>· AngularJS 및 Material Design 기반 UI 재구성</li>
+                    <li>· 멘토링과 리더십으로 팀 역량 강화</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="section card glass bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700 section-inactive"
+            data-title="Strengths"
+          >
+            <h2 class="headline-font text-3xl md:text-4xl text-brand-100 mb-8">
+              성격과 역량
+            </h2>
+            <div class="grid gap-8 md:grid-cols-3 text-slate-200">
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-brand-100">
+                  <iconify-icon
+                    icon="solar:book-bookmark-bold-duotone"
+                    class="text-3xl"
+                  ></iconify-icon>
+                  <p class="uppercase tracking-[0.3em] text-xs font-semibold">
+                    장점 01
+                  </p>
+                </div>
+                <h3 class="text-lg font-semibold text-white">
+                  꾸준한 학습 의지
+                </h3>
+                <p class="text-sm leading-relaxed">
+                  최신 기술 트렌드 학습과 사이드 프로젝트 진행으로 역량을 확장합니다.
+                </p>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-brand-100">
+                  <iconify-icon
+                    icon="solar:chat-round-bold-duotone"
+                    class="text-3xl"
+                  ></iconify-icon>
+                  <p class="uppercase tracking-[0.3em] text-xs font-semibold">
+                    장점 02
+                  </p>
+                </div>
+                <h3 class="text-lg font-semibold text-white">협업과 소통</h3>
+                <p class="text-sm leading-relaxed">
+                  다양한 직군과의 협업 경험을 통해 목표를 공유하고 빠르게 실행합니다.
+                </p>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-brand-100">
+                  <iconify-icon
+                    icon="solar:lightbulb-bolt-bold-duotone"
+                    class="text-3xl"
+                  ></iconify-icon>
+                  <p class="uppercase tracking-[0.3em] text-xs font-semibold">
+                    장점 03
+                  </p>
+                </div>
+                <h3 class="text-lg font-semibold text-white">문제 해결</h3>
+                <p class="text-sm leading-relaxed">
+                  복잡한 이슈도 다양한 접근을 시도하며 끝까지 해결책을 찾습니다.
+                </p>
+              </div>
+            </div>
+            <div
+              class="mt-10 bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col md:flex-row gap-6 text-sm text-slate-200"
+            >
+              <div class="flex items-center gap-3 text-brand-100">
+                <iconify-icon
+                  icon="solar:warning-diamond-bold-duotone"
+                  class="text-3xl"
+                ></iconify-icon>
+                <p class="uppercase tracking-[0.3em] text-xs font-semibold">
+                  보완 중
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-white">완벽주의 성향</h3>
+                <p class="leading-relaxed">
+                  일정에 영향을 주지 않도록 우선순위 설정과 적정 수준의 완성도를 연습하며 균형을 맞추고 있습니다.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="section card glass bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700 section-inactive"
+            data-title="Highlights"
+          >
+            <h2 class="headline-font text-3xl md:text-4xl text-brand-100 mb-8">
+              학창시절과 프로젝트 하이라이트
+            </h2>
+            <div class="grid gap-8 md:grid-cols-[1.1fr_0.9fr] items-start text-slate-200">
+              <div class="space-y-6">
+                <div class="space-y-3">
+                  <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                    Hackathon · 2019
+                  </p>
+                  <h3 class="text-xl font-semibold text-white">
+                    지역 상권 활성화 앱 · 우수상 수상
+                  </h3>
+                  <p class="leading-relaxed text-sm">
+                    React Native로 48시간 만에 MVP를 완성하고, 팀장의 역할로 팀원들의 역량을 조율했습니다.
+                    백엔드 API 설계부터 프런트 구현까지 참여하며 풀스택 역량을 검증했습니다.
+                  </p>
+                </div>
+                <div class="space-y-3">
+                  <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                    Mentoring · 2016 - 2020
+                  </p>
+                  <h3 class="text-xl font-semibold text-white">
+                    컴퓨터공학 학회 활동 및 후배 멘토링
+                  </h3>
+                  <p class="leading-relaxed text-sm">
+                    복잡한 개념을 쉽게 설명하며 커뮤니케이션 스킬을 강화했고, 이는 현재 코드 리뷰와 기술 공유에서도 빛을 발하고 있습니다.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="rounded-3xl border border-white/10 bg-white/10 px-6 py-8 space-y-6"
+              >
+                <div class="space-y-2">
+                  <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                    툴킷
+                  </p>
+                  <ul class="text-sm leading-relaxed space-y-1">
+                    <li>· React · Remix · Angular · Liquid</li>
+                    <li>· Node.js · Firebase · MongoDB</li>
+                    <li>· Google Analytics · Hotjar · A/B Testing</li>
+                    <li>· Figma · ThemeKit · Asana</li>
+                  </ul>
+                </div>
+                <div class="space-y-2">
+                  <p class="uppercase tracking-[0.3em] text-brand-200 text-xs font-semibold">
+                    강점 지표
+                  </p>
+                  <ul class="text-sm leading-relaxed space-y-1">
+                    <li class="flex items-center gap-2">
+                      <iconify-icon icon="solar:graph-up-bold-duotone"></iconify-icon>
+                      성장률 20% 향상 프로젝트 경험
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <iconify-icon icon="solar:heart-pulse-bold-duotone"></iconify-icon>
+                      사용자 만족도 조사 평균 4.6/5.0
+                    </li>
+                    <li class="flex items-center gap-2">
+                      <iconify-icon icon="solar:hand-stars-bold-duotone"></iconify-icon>
+                      멘토링 경험 4년 이상
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="section card glass bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 transition-all duration-700 section-inactive"
+            data-title="Vision"
+          >
+            <h2 class="headline-font text-3xl md:text-4xl text-brand-100 mb-8">
+              앞으로의 비전과 포부
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 text-sm text-slate-200 leading-relaxed">
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-white">
+                  단기 목표
+                </h3>
+                <p>
+                  귀사의 개발 문화와 컨벤션에 빠르게 적응하여 안정적인 코드 기반을 유지하고,
+                  비즈니스 도메인에 깊이 있는 이해를 쌓겠습니다.
+                </p>
+                <ul class="space-y-2">
+                  <li>· 팀 프로세스에 합류 후 생산성 120% 달성</li>
+                  <li>· 지표 기반의 지속적 개선 사이클 정착</li>
+                </ul>
+              </div>
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-white">
+                  중장기 목표
+                </h3>
+                <p>
+                  기술 리더로 성장하여 주니어 개발자를 멘토링하고,
+                  클라우드와 마이크로서비스 전문성을 기반으로 확장성과 안정성을 동시에 확보하겠습니다.
+                </p>
+                <ul class="space-y-2">
+                  <li>· 신규 기술 도입 로드맵 수립 및 실행</li>
+                  <li>· 개발 프로세스 개선으로 릴리즈 리드타임 30% 단축</li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="mt-10 flex flex-col md:flex-row gap-6 p-6 rounded-2xl border border-white/10 bg-white/10"
+            >
+              <iconify-icon
+                icon="solar:compass-bold-duotone"
+                class="text-4xl text-brand-200"
+              ></iconify-icon>
+              <p class="text-sm leading-relaxed text-slate-100">
+                궁극적으로 사용자에게 진정한 가치를 제공하는 서비스를 만들고, 기술과 사람 사이의 간극을 좁히는 핵심 인재로 성장하고자 합니다.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div
+          class="fixed bottom-8 right-8 flex flex-col items-center gap-3 glass bg-white/10 border border-white/15 rounded-3xl px-4 py-5"
+        >
+          <button
+            id="prevBtn"
+            class="w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-brand-500/60 transition"
+            aria-label="이전 섹션"
+          >
+            <iconify-icon
+              icon="solar:arrow-up-bold-duotone"
+              class="text-2xl"
+            ></iconify-icon>
+          </button>
+          <button
+            id="nextBtn"
+            class="w-12 h-12 flex items-center justify-center rounded-full bg-brand-500/80 hover:bg-brand-400 transition"
+            aria-label="다음 섹션"
+          >
+            <iconify-icon
+              icon="solar:arrow-down-bold-duotone"
+              class="text-2xl"
+            ></iconify-icon>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-8 md:px-16 py-8 text-sm text-slate-300">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <p>© 2025 김민수. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <span class="uppercase tracking-[0.3em] text-xs text-brand-200"
+            >Connect</span
+          >
+          <a
+            href="mailto:minsu.dev@example.com"
+            class="hover:text-brand-200 transition-colors"
+            >Email</a
+          >
+          <a
+            href="https://github.com/minsu-dev"
+            target="_blank"
+            rel="noopener"
+            class="hover:text-brand-200 transition-colors"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noopener"
+            class="hover:text-brand-200 transition-colors"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const sections = Array.from(document.querySelectorAll(".section"));
+      const navList = document.querySelector("#navList");
+      const prevBtn = document.querySelector("#prevBtn");
+      const nextBtn = document.querySelector("#nextBtn");
+      const themeToggle = document.querySelector("#themeToggle");
+
+      let currentIndex = 0;
+      let theme = "dark";
+
+      const updateSections = () => {
+        sections.forEach((section, index) => {
+          section.classList.toggle("section-active", index === currentIndex);
+          section.classList.toggle("section-inactive", index !== currentIndex);
+          section.style.zIndex = sections.length - index;
+        });
+        navList.querySelectorAll("button").forEach((btn, idx) => {
+          btn.classList.toggle(
+            "text-brand-100",
+            idx === currentIndex
+          );
+          btn.classList.toggle(
+            "text-slate-400",
+            idx !== currentIndex
+          );
+        });
+      };
+
+      const buildNav = () => {
+        sections.forEach((section, index) => {
+          const title = section.dataset.title || `Section ${index + 1}`;
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = `${(index + 1)
+            .toString()
+            .padStart(2, "0")} — ${title}`;
+          btn.className =
+            "w-full text-left uppercase tracking-[0.2em] text-xs md:text-[11px] transition-colors";
+          btn.addEventListener("click", () => {
+            currentIndex = index;
+            updateSections();
+          });
+          li.appendChild(btn);
+          navList.appendChild(li);
+        });
+        updateSections();
+      };
+
+      const goNext = () => {
+        currentIndex = (currentIndex + 1) % sections.length;
+        updateSections();
+      };
+
+      const goPrev = () => {
+        currentIndex = (currentIndex - 1 + sections.length) % sections.length;
+        updateSections();
+      };
+
+      nextBtn.addEventListener("click", goNext);
+      prevBtn.addEventListener("click", goPrev);
+
+      buildNav();
+
+      const keyboardHandler = (event) => {
+        if (["ArrowDown", "ArrowRight", "PageDown"].includes(event.key)) {
+          event.preventDefault();
+          goNext();
+        }
+        if (["ArrowUp", "ArrowLeft", "PageUp"].includes(event.key)) {
+          event.preventDefault();
+          goPrev();
+        }
+      };
+
+      document.addEventListener("keydown", keyboardHandler);
+
+      themeToggle.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        if (theme === "light") {
+          document.body.classList.remove("bg-night", "text-white");
+          document.body.classList.add("bg-brand-50", "text-slate-900");
+          themeToggle.querySelector("iconify-icon").setAttribute(
+            "icon",
+            "solar:moon-line-duotone"
+          );
+          themeToggle.querySelector("span").textContent = "다크 모드";
+        } else {
+          document.body.classList.add("bg-night", "text-white");
+          document.body.classList.remove("bg-brand-50", "text-slate-900");
+          themeToggle.querySelector("iconify-icon").setAttribute(
+            "icon",
+            "solar:sun-2-line-duotone"
+          );
+          themeToggle.querySelector("span").textContent = "라이트 모드";
+        }
+      });
+
+      // Starfield background
+      const starsContainer = document.querySelector("#stars");
+      const createStars = () => {
+        const count = window.innerWidth < 768 ? 60 : 120;
+        const fragments = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const star = document.createElement("div");
+          const size = Math.random() * 2 + 0.5;
+          star.style.position = "absolute";
+          star.style.width = `${size}px`;
+          star.style.height = `${size}px`;
+          star.style.borderRadius = "9999px";
+          star.style.background = "rgba(96, 165, 250, 0.65)";
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.opacity = Math.random();
+          star.style.boxShadow = `0 0 ${Math.random() * 6 + 2}px rgba(96, 165, 250, 0.6)`;
+          star.style.animation = `twinkle ${
+            Math.random() * 5 + 3
+          }s ease-in-out infinite`;
+          fragments.appendChild(star);
+        }
+        starsContainer.appendChild(fragments);
+      };
+
+      createStars();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              currentIndex = sections.indexOf(entry.target);
+              updateSections();
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+    <style>
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(0.95);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+    </style>
+  </body>
+</html>
+
